@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch - AI Movie Recommender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Cine<span>Match</span></h1>
+            <p>Rate a few movies and let AI find your perfect genre match.</p>
+        </header>
+
+        <main id="app-content">
+            <!-- Loader -->
+            <div id="loader" class="loader">
+                <div class="spinner"></div>
+                <p>Loading the latest cinematic hits...</p>
+            </div>
+
+            <!-- Rating Section -->
+            <div id="rating-section" class="hidden">
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div id="movie-card" class="glass-card">
+                    <h2 id="movie-title">Movie Title</h2>
+                    <p id="movie-genres" style="color: var(--accent-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;"></p>
+                    <p class="subtitle">Rate this movie:</p>
+                    <div class="stars" id="stars-container">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <p class="skip-text" id="skip-btn">Skip this movie</p>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="hidden">
+                <div class="glass-card results-card">
+                    <h2 style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        Your Cinematic DNA
+                        <span id="confidence-badge" style="font-size: 1rem; background: var(--accent-primary); padding: 5px 12px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"></span>
+                    </h2>
+                    <p style="margin-bottom: 1rem;">You tend to gravitate towards these genres:</p>
+                    <div class="genre-list" id="genre-list" style="margin-bottom: 2rem;">
+                        <!-- Genres will be injected here -->
+                    </div>
+                    
+                    <h3 style="margin-bottom: 1rem;">Top Recent Movie Picks</h3>
+                    <div class="genre-list" id="movie-list">
+                        <!-- Movies will be injected here -->
+                    </div>
+                    
+                    <button class="primary-btn" onclick="location.reload()" style="margin-top: 2rem;">Start Over</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
